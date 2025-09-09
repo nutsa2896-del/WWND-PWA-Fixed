@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WWND</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen active">
+            <h1>WWND</h1>
+            <div class="home-buttons">
+                <button onclick="showYesNo()" class="home-btn">
+                    ✓ YES / NO ✗
+                </button>
+                <button onclick="showMultiple()" class="home-btn">
+                    Multiple Options
+                </button>
+            </div>
+        </div>
+
+        <!-- Yes/No Screen -->
+        <div id="yesno-screen" class="screen">
+            <div class="yesno-content">
+                <div id="yesno-header" class="yesno-title">
+                    ✓ YES / NO ✗
+                </div>
+                
+                <div class="question-mark">?</div>
+                
+                <div class="yesno-bottom">
+                    <button id="yesno-circle" onclick="spinYesNo()" class="yesno-btn">
+                        <span id="yesno-text">Tap to decide</span>
+                    </button>
+                    <div id="yesno-result" class="yesno-subtext"></div>
+                </div>
+            </div>
+            <button onclick="showHome()" class="back-btn">← Back</button>
+        </div>
+
+        <!-- Multiple Options Screen -->
+        <div id="multiple-screen" class="screen">
+            <!-- Heart Selection -->
+            <div id="heart-selection" class="hearts-page">
+                <h2 class="hearts-title">Choose number of options</h2>
+                <div class="hearts-layout">
+                    <div class="heart-pair">
+                        <div class="heart" onclick="selectOption(2)">2</div>
+                        <div class="heart" onclick="selectOption(3)">3</div>
+                    </div>
+                    <div class="heart-pair">
+                        <div class="heart" onclick="selectOption(4)">4</div>
+                        <div class="heart" onclick="selectOption(5)">5</div>
+                    </div>
+                    <div class="heart-single">
+                        <div class="heart" onclick="selectOption(6)">6</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Multiple Game -->
+            <div id="multiple-game" class="multiple-page" style="display: none;">
+                <div id="options-title" class="options-header">Options: 1 to 2</div>
+                <div class="multiple-bottom">
+                    <button id="multiple-circle" onclick="spinMultiple()" class="multiple-btn">
+                        <span id="multiple-text">Tap to choose</span>
+                    </button>
+                    <button onclick="showHearts()" class="different-btn">Choose Different Number</button>
+                </div>
+            </div>
+            
+            <button onclick="showHome()" class="back-btn">← Back</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

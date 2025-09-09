@@ -1,0 +1,10 @@
+{
+  "name": "WWND - What Would Niko Do",
+  "short_name": "WWND",
+  "description": "Decision making app with Yes/No and Multiple Options",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait"
+}
