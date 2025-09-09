@@ -19,10 +19,12 @@ function showYesNo() {
 
 function showMultiple() {
     showScreen('multiple-screen');
+    // ALWAYS show hearts first when entering Multiple Options
     showHearts();
 }
 
 function showHearts() {
+    // Show heart selection, hide game screen
     document.getElementById('heart-selection').style.display = 'block';
     document.getElementById('multiple-game').style.display = 'none';
     resetMultiple();
@@ -89,6 +91,8 @@ function spinYesNo() {
 function selectOption(count) {
     selectedCount = count;
     document.getElementById('options-title').textContent = `Options: 1 to ${count}`;
+    
+    // Hide hearts, show game screen
     document.getElementById('heart-selection').style.display = 'none';
     document.getElementById('multiple-game').style.display = 'block';
     resetMultipleCircle();
@@ -105,8 +109,10 @@ function resetMultipleCircle() {
     const circle = document.getElementById('multiple-circle');
     const text = document.getElementById('multiple-text');
     
-    circle.className = 'multiple-btn';
-    text.textContent = 'Tap to choose';
+    if (circle) {
+        circle.className = 'multiple-btn';
+        text.textContent = 'Tap to choose';
+    }
 }
 
 function spinMultiple() {
